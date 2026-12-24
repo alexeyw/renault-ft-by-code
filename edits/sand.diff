@@ -1,0 +1,11 @@
+--- a/src/paint.py
++++ b/src/paint.py
+@@ -10,7 +10,7 @@
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__)); TMP = os.path.join(HERE, '..', 'tmp', 'tex')
+ def C(h): c = np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)]) / 255; return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4).astype(np.float32)
+-PAL = dict(olive=C('4a4325'), brown=C('4a3925'), green=C('434528'), old=C('575033'), dust=C('74705f'), pale=C('a39c88'), earth=C('6a5e48'), soot=C('3d3020'), mud=C('5c5140'), grime=C('1d1811'), chip=C('2a231c'), rub=C('837b66'), rust=C('5e3620'), steel=C('5d5a53'),
++PAL = dict(olive=C('a88a58'), brown=C('6e4a2c'), green=C('7d7a4c'), old=C('4a4325'), dust=C('74705f'), pale=C('a39c88'), earth=C('6a5e48'), soot=C('3d3020'), mud=C('5c5140'), grime=C('1d1811'), chip=C('2a231c'), rub=C('837b66'), rust=C('5e3620'), steel=C('5d5a53'),
+            steel_worn=C('8a8680'), steel_brown=C('463f35'), steel_dark=C('2f2b26'), leather=C('83401f'), leather_dark=C('4a2417'), chain=C('484036'), gun=C('45402f'), dark=C('100e0b'), white=C('dcdad0'), red=C('94203a'))
+ DUST, WEAR = 1.0, 1.0
+ RIVETS, OFF = [], {}

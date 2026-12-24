@@ -1,0 +1,11 @@
+--- a/src/paint.py
++++ b/src/paint.py
+@@ -184,7 +184,7 @@
+     H, V0 = .074, .384; scuff = 1 - .50 * step(.62, .65, noise(P, 60, 211, 4)) - .2 * step(.55, .75, noise(P, 14, 212, 3))
+     for sgn, u, pitch in ((-1, .180 - y, .1125), (1, y + .315, .097)):
+         k = np.nonzero(face & (x * sgn > 0) & (u > -.01) & (u < .53) & (z > V0 - .01) & (z < V0 + H + .01))[0]
+-        for i, ch in enumerate('73523'): q = soft(lambda a, b: stencil(ch, a, b), (u[k] - i * pitch) / H, (z[k] - V0) / H, .0006 / H); col[k] = mix(col[k], PAL['white'], q * scuff[k] * .92); rough[k] = rough[k] * (1 - q) + .6 * q
++        for i, ch in enumerate('25375'): q = soft(lambda a, b: stencil(ch, a, b), (u[k] - i * pitch) / H, (z[k] - V0) / H, .0006 / H); col[k] = mix(col[k], PAL['white'], q * scuff[k] * .92); rough[k] = rough[k] * (1 - q) + .6 * q
+     # --- white panel with the red lozenge on the right rear corner plate (squadron mark)
+     k = np.nonzero(m & (x < -.15) & (y > 1.43) & (y < 1.95) & (N[:, 0] < -.5) & (z > .5) & (z < 1.25))[0]
+     if len(k):

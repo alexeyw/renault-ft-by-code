@@ -1,0 +1,7 @@
+result.glb
+*.glb
+!models/*.glb
+tmp/
+frames/
+__pycache__/
+.DS_Store

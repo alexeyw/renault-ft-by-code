@@ -1,0 +1,6 @@
+*.glb binary
+*.npz binary
+*.webp binary
+*.mp4 binary
+*.jpg binary
+*.diff -text
